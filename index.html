@@ -1,0 +1,1250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Solari ⁄ Chronos Departures</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --peach: #e8b987;
+  --peach-deep: #d8a26b;
+  --peach-soft: #f0c99a;
+  --cream: #f4d8b1;
+  --cream-warm: #f5e0c0;
+  --white-warm: #fbf6ec;
+  --blue: #5a7fa3;
+  --blue-bright: #7ba0c8;
+  --blue-deep: #2a3f5c;
+  --blue-darker: #1f2f47;
+  --ink: #2d1f14;
+  --ink-dim: rgba(45, 31, 20, 0.60);
+  --ink-faint: rgba(45, 31, 20, 0.30);
+  --ink-ghost: rgba(45, 31, 20, 0.14);
+  --hairline: rgba(45, 31, 20, 0.16);
+  --hairline-strong: rgba(45, 31, 20, 0.30);
+  --rust: #b5503f;
+  --warm-yellow: #d9883a;
+
+  --mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+  --serif: 'Fraunces', 'Times New Roman', serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body { background: var(--peach); }
+
+body {
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: 13px;
+  line-height: 1.5;
+  font-feature-settings: "ss01", "ss02", "calt", "zero";
+  letter-spacing: 0.02em;
+  min-height: 100vh;
+  overflow-x: hidden;
+  position: relative;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: var(--peach);
+  background-image:
+    radial-gradient(ellipse 900px 700px at -8% -12%, rgba(123, 160, 200, 0.78) 0%, rgba(123, 160, 200, 0.32) 28%, transparent 56%),
+    radial-gradient(ellipse 1200px 800px at 110% 110%, rgba(216, 162, 107, 0.45) 0%, transparent 55%);
+  background-attachment: fixed;
+}
+
+body::after {
+  content: '';
+  position: fixed; inset: 0; pointer-events: none;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.3  0 0 0 0 0.2  0 0 0 0 0.1  0 0 0 0.7 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  opacity: 0.13;
+  mix-blend-mode: multiply;
+  z-index: 1000;
+}
+
+.frame {
+  max-width: 1480px;
+  margin: 0 auto;
+  padding: 32px 56px 56px;
+  position: relative;
+  z-index: 1;
+}
+
+.regmark { position: fixed; width: 16px; height: 16px; pointer-events: none; z-index: 998; }
+.regmark.tl { top: 18px; left: 18px; border-top: 1px solid var(--ink); border-left: 1px solid var(--ink); }
+.regmark.tr { top: 18px; right: 18px; border-top: 1px solid var(--ink); border-right: 1px solid var(--ink); }
+.regmark.bl { bottom: 18px; left: 18px; border-bottom: 1px solid var(--ink); border-left: 1px solid var(--ink); }
+.regmark.br { bottom: 18px; right: 18px; border-bottom: 1px solid var(--ink); border-right: 1px solid var(--ink); }
+
+/* === MASTHEAD === */
+.masthead {
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: 10.5px; letter-spacing: 0.20em; text-transform: uppercase;
+  color: var(--ink-dim);
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--hairline);
+}
+.masthead-l, .masthead-r { display: flex; gap: 12px; align-items: center; }
+.masthead-c { font-weight: 700; color: var(--ink); letter-spacing: 0.42em; font-size: 11px; }
+.dot { color: var(--ink-faint); }
+.live { display: inline-flex; gap: 8px; align-items: center; color: var(--blue-deep); font-weight: 600; }
+.live-dot {
+  width: 6px; height: 6px; border-radius: 50%; background: var(--rust);
+  animation: pulse 1.6s ease-in-out infinite;
+  box-shadow: 0 0 0 3px rgba(181, 80, 63, 0.18);
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.32; transform: scale(0.78); }
+}
+#time { font-variant-numeric: tabular-nums; color: var(--ink); font-weight: 600; letter-spacing: 0.10em; }
+
+/* === HERO === */
+.hero {
+  display: grid; grid-template-columns: 1.18fr 1fr; gap: 88px;
+  padding: 76px 0 80px;
+  border-bottom: 1px solid var(--hairline);
+  align-items: end;
+}
+.kicker {
+  font-family: var(--serif); font-style: italic; font-size: 14px;
+  color: var(--blue-deep); letter-spacing: -0.005em;
+  margin-bottom: 32px; font-weight: 400;
+}
+.hero h1 {
+  font-family: var(--mono); font-weight: 800;
+  font-size: clamp(48px, 6.6vw, 94px);
+  line-height: 0.94; letter-spacing: -0.025em;
+  color: var(--ink);
+}
+.hero h1 .thin {
+  font-weight: 300; color: var(--ink-dim); font-style: italic;
+  font-family: var(--serif); letter-spacing: -0.04em; font-size: 0.94em;
+}
+.hero h1 .blue-accent { color: var(--blue-deep); }
+
+.hero-r { padding-bottom: 6px; }
+.lede {
+  font-family: var(--serif); font-weight: 400; font-size: 16px;
+  line-height: 1.7; color: var(--ink); letter-spacing: 0.005em;
+}
+.dropcap {
+  font-family: var(--serif); font-weight: 300; font-size: 76px;
+  float: left; line-height: 0.82; margin: 6px 14px 0 0;
+  color: var(--blue-deep); font-style: normal;
+}
+.lede em { font-style: italic; color: var(--blue-deep); font-weight: 500; }
+.hero-meta {
+  margin-top: 44px; display: flex; gap: 32px; flex-wrap: wrap;
+  font-size: 9.5px; letter-spacing: 0.26em; text-transform: uppercase;
+  color: var(--ink-dim); padding-top: 24px;
+  border-top: 1px solid var(--hairline);
+}
+.hero-meta .a { color: var(--blue-deep); font-weight: 600; }
+
+/* === BOARD === */
+.board { margin-top: 64px; }
+.board-head {
+  display: flex; justify-content: space-between;
+  font-size: 10px; letter-spacing: 0.28em; text-transform: uppercase;
+  padding-bottom: 14px;
+}
+.board-head-l { color: var(--blue-deep); font-weight: 700; }
+.board-head-r { color: var(--ink-dim); }
+.board-head-r .pipe { margin: 0 11px; color: var(--ink-faint); }
+.board-head-r .a { color: var(--blue-deep); font-weight: 700; }
+
+.board-cols {
+  display: grid; grid-template-columns: 7ch 9ch 1fr 6ch 10ch 14ch;
+  gap: 18px; font-size: 9px; letter-spacing: 0.28em; text-transform: uppercase;
+  color: var(--ink-dim); padding: 16px 4px;
+  border-top: 1px solid var(--hairline-strong);
+  border-bottom: 1px solid var(--hairline);
+  font-weight: 600;
+}
+.board-cols .col-status { text-align: right; }
+
+.row {
+  display: grid; grid-template-columns: 7ch 9ch 1fr 6ch 10ch 14ch;
+  gap: 18px; align-items: center; padding: 10px 4px;
+  border-bottom: 1px solid var(--hairline);
+  position: relative; cursor: pointer;
+  transition: background 220ms ease;
+  user-select: none;
+}
+.row:hover { background: rgba(255, 255, 255, 0.18); }
+.row:focus-visible { outline: 1px solid var(--blue-deep); outline-offset: -1px; background: rgba(255, 255, 255, 0.22); }
+.row.is-expanded { background: rgba(255, 255, 255, 0.32); }
+.row.is-expanded::before {
+  content: '►'; position: absolute; left: -26px; top: 50%;
+  transform: translateY(-50%); color: var(--blue-deep);
+  font-size: 9px; animation: blink 1.6s ease-in-out infinite;
+}
+.row.is-expanded::after {
+  content: ''; position: absolute; right: -26px; top: 50%;
+  width: 14px; height: 1px; background: var(--blue-deep);
+}
+@keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.28; } }
+
+.row-cell { display: flex; gap: 1px; white-space: nowrap; }
+.row-cell.status { justify-content: flex-end; }
+
+/* === SPLIT-FLAP TILE — dark blue tiles, warm-white characters === */
+.tile {
+  display: inline-block;
+  background: var(--blue-deep);
+  color: var(--white-warm);
+  font-family: var(--mono); font-weight: 700;
+  font-size: 15px; width: 0.95em; height: 1.5em; line-height: 1.5em;
+  text-align: center; position: relative; overflow: hidden;
+  border-radius: 1.5px; perspective: 90px; letter-spacing: 0;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.3),
+    0 1px 0 rgba(45, 31, 20, 0.20);
+}
+.tile::after {
+  content: ''; position: absolute; left: 0; right: 0; top: 50%;
+  height: 1px; background: var(--blue-darker); z-index: 3; pointer-events: none;
+}
+.tile-inner {
+  display: inline-block; transform-origin: center center;
+  will-change: transform, filter; font-variant-numeric: tabular-nums;
+}
+.tile.flipping .tile-inner {
+  animation: flip var(--flip-dur, 240ms) cubic-bezier(0.62, 0.04, 0.4, 1);
+}
+@keyframes flip {
+  0%   { transform: rotateX(0deg); filter: blur(0); }
+  44%  { transform: rotateX(-90deg); filter: blur(2.5px) brightness(0.55); }
+  56%  { transform: rotateX(90deg); filter: blur(2.5px) brightness(0.55); }
+  100% { transform: rotateX(0deg); filter: blur(0); }
+}
+
+/* tile sizes */
+.tile.tile-md { font-size: 19px; height: 1.42em; line-height: 1.42em; }
+.tile.tile-lg { font-size: clamp(26px, 3.4vw, 40px); height: 1.32em; line-height: 1.32em; }
+
+.tile-group { display: inline-flex; gap: 1.5px; }
+
+/* status colors */
+.status-boarding .tile { color: var(--peach-soft); }
+.status-intransit .tile { color: var(--white-warm); }
+.status-finalcall .tile {
+  color: var(--peach); animation: subtleblink 1.7s ease-in-out infinite;
+}
+@keyframes subtleblink { 0%, 100% { opacity: 1; } 50% { opacity: 0.55; } }
+.status-hold .tile { color: rgba(251, 246, 236, 0.62); }
+.status-departed .tile { color: rgba(251, 246, 236, 0.36); }
+.status-delayed .tile { color: var(--rust); background: #3a2520; }
+
+.row-cell.dep .tile, .row-cell.eta .tile { color: var(--white-warm); }
+.row-cell.craft .tile { color: rgba(251, 246, 236, 0.7); font-weight: 600; }
+.row-cell.gate .tile { color: rgba(251, 246, 236, 0.7); font-weight: 600; }
+.row.is-expanded .row-cell.dest .tile { color: var(--peach); }
+
+.row.dim { opacity: 0.32; }
+.row.dim:hover { opacity: 0.6; }
+
+/* Sheet separator */
+.sheet-sep {
+  padding: 20px 4px 18px;
+  border-bottom: 1px solid var(--hairline);
+  font-size: 9.5px; letter-spacing: 0.32em; text-transform: uppercase;
+  color: var(--blue-deep); font-weight: 700;
+  display: flex; justify-content: space-between; align-items: center;
+  background: rgba(255, 255, 255, 0.10);
+}
+.sheet-sep .sep-r { color: var(--ink-dim); font-weight: 500; }
+
+/* === EXPANDED CARD === */
+.expanded {
+  margin-top: 84px;
+  padding: 48px 48px 44px;
+  background: var(--cream-warm);
+  border: 1px solid var(--hairline-strong);
+  position: relative;
+  box-shadow: 0 1px 0 rgba(45, 31, 20, 0.04);
+}
+.expanded > .corner-mark { position: absolute; width: 14px; height: 14px; pointer-events: none; }
+.expanded > .corner-mark.tl { top: -1px; left: -1px; border-top: 1px solid var(--blue-deep); border-left: 1px solid var(--blue-deep); }
+.expanded > .corner-mark.tr { top: -1px; right: -1px; border-top: 1px solid var(--blue-deep); border-right: 1px solid var(--blue-deep); }
+.expanded > .corner-mark.bl { bottom: -1px; left: -1px; border-bottom: 1px solid var(--blue-deep); border-left: 1px solid var(--blue-deep); }
+.expanded > .corner-mark.br { bottom: -1px; right: -1px; border-bottom: 1px solid var(--blue-deep); border-right: 1px solid var(--blue-deep); }
+
+.expanded-tab {
+  position: absolute; top: -10px; left: 40px;
+  background: var(--peach); padding: 0 14px;
+  font-size: 10px; letter-spacing: 0.28em; color: var(--blue-deep); font-weight: 700;
+}
+.expanded-tab .a { color: var(--rust); margin-right: 6px; }
+.expanded-tab-r {
+  position: absolute; top: -10px; right: 40px;
+  background: var(--peach); padding: 0 14px;
+  font-size: 10px; letter-spacing: 0.26em; color: var(--ink-dim);
+  font-family: var(--mono); font-weight: 600;
+}
+
+.expanded-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; }
+
+.exp-kicker {
+  font-family: var(--serif); font-style: italic; font-size: 13px;
+  color: var(--blue-deep); font-weight: 400;
+  margin-bottom: 22px; letter-spacing: 0.005em;
+  min-height: 1.5em;
+}
+.exp-dest {
+  font-family: var(--mono); font-weight: 800;
+  line-height: 1.02; color: var(--ink);
+  letter-spacing: -0.025em; margin-bottom: 30px;
+  display: flex; flex-wrap: wrap; gap: 0.32em; align-items: center;
+}
+.exp-dest .arrow {
+  color: var(--blue-deep); font-weight: 300;
+  font-family: var(--serif); font-style: italic;
+  font-size: clamp(28px, 3.2vw, 40px);
+}
+.exp-dest .dest-to .tile { color: var(--peach); }
+
+.exp-caption {
+  font-family: var(--serif); font-size: 15.5px; line-height: 1.65;
+  color: var(--ink); font-weight: 400;
+  max-width: 44ch; padding-top: 24px;
+  border-top: 1px solid var(--hairline); letter-spacing: 0.005em;
+  min-height: 4.95em;
+}
+.exp-caption em { color: var(--blue-deep); font-style: italic; font-weight: 500; }
+
+.exp-stats {
+  margin-top: 32px;
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 22px 28px; padding-top: 26px;
+  border-top: 1px solid var(--hairline);
+}
+.exp-stats > div { display: flex; flex-direction: column; gap: 8px; }
+.lbl {
+  font-size: 9px; letter-spacing: 0.26em;
+  color: var(--ink-dim); text-transform: uppercase; font-weight: 600;
+}
+.val { display: inline-flex; gap: 1.5px; }
+
+.swap-fade {
+  transition: opacity 200ms ease, transform 200ms ease;
+  opacity: 1; transform: translateY(0);
+}
+.swap-fade.swapping { opacity: 0; transform: translateY(3px); }
+
+.expanded-r { display: flex; flex-direction: column; }
+.waveform-head {
+  display: flex; justify-content: space-between;
+  font-size: 10px; letter-spacing: 0.26em; color: var(--ink-dim);
+  text-transform: uppercase; padding-bottom: 14px; font-weight: 600;
+}
+.waveform-head .a { color: var(--blue-deep); font-weight: 700; }
+.waveform-head .nominal { display: inline-flex; gap: 7px; align-items: center; }
+.waveform-head .nominal::before {
+  content: ''; width: 5px; height: 5px;
+  background: var(--blue-deep); border-radius: 50%;
+  display: inline-block; box-shadow: 0 0 0 3px rgba(42, 63, 92, 0.18);
+  animation: pulse 1.6s ease-in-out infinite;
+}
+
+.waveform {
+  height: 138px; display: flex; align-items: center; gap: 1px;
+  position: relative; border-top: 1px solid var(--hairline);
+  border-bottom: 1px solid var(--hairline); padding: 6px 0;
+  cursor: crosshair;
+}
+.waveform .bar {
+  flex: 1; background: var(--blue-deep); min-height: 2px; align-self: center;
+  transition: height 720ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.waveform .bar:nth-child(odd) { background: var(--blue); }
+.waveform::before {
+  content: ''; position: absolute; left: 0; right: 0; top: 50%;
+  height: 1px; background: rgba(42, 63, 92, 0.08); pointer-events: none;
+}
+.waveform-cursor {
+  position: absolute; top: 0; bottom: 0; width: 1px;
+  background: var(--ink); opacity: 0;
+  pointer-events: none; transition: opacity 120ms ease;
+}
+.waveform-readout {
+  position: absolute; top: -10px;
+  background: var(--cream-warm); padding: 3px 8px;
+  font-size: 9px; letter-spacing: 0.22em;
+  color: var(--ink); opacity: 0;
+  pointer-events: none; transform: translateX(-50%);
+  transition: opacity 120ms ease;
+  border: 1px solid var(--hairline-strong);
+  font-family: var(--mono); font-weight: 700;
+  white-space: nowrap;
+}
+.waveform-readout .a { color: var(--blue-deep); margin-right: 6px; }
+.waveform.scrubbing .waveform-cursor,
+.waveform.scrubbing .waveform-readout { opacity: 1; }
+
+.waveform-axis {
+  display: flex; justify-content: space-between;
+  font-size: 9px; letter-spacing: 0.26em; color: var(--ink-dim);
+  padding-top: 12px; text-transform: uppercase; font-weight: 600;
+}
+.waveform-axis span:nth-child(2) { color: var(--ink-faint); }
+
+.loc {
+  margin-top: 36px; padding-top: 26px;
+  border-top: 1px solid var(--hairline);
+  display: flex; flex-direction: column; gap: 20px;
+}
+.loc-coords {
+  display: grid; grid-template-columns: auto 1fr auto 1fr;
+  gap: 8px 18px; font-size: 13px; color: var(--ink);
+  font-variant-numeric: tabular-nums; align-items: center;
+  letter-spacing: 0.04em; font-weight: 600;
+}
+.loc-coords .lbl { padding-top: 1px; font-weight: 600; }
+.loc-tag {
+  font-family: var(--serif); font-style: italic; font-size: 17px;
+  color: var(--blue-deep); font-weight: 400;
+  padding: 18px 0 4px;
+  border-top: 1px solid var(--hairline);
+  letter-spacing: 0.005em; min-height: 1.8em;
+}
+.tag-bracket {
+  color: var(--rust); margin: 0 0.5em;
+  font-weight: 700; font-family: var(--mono); font-style: normal; font-size: 0.86em;
+}
+
+/* === SUBBOARD === */
+.subboard {
+  margin-top: 56px;
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 0;
+  border-top: 1px solid var(--hairline-strong);
+  border-bottom: 1px solid var(--hairline);
+  background: rgba(245, 224, 192, 0.30);
+}
+.subboard > div {
+  padding: 24px 26px; border-right: 1px solid var(--hairline);
+  display: flex; flex-direction: column; gap: 10px;
+  position: relative; cursor: pointer; user-select: none;
+  transition: background 200ms ease;
+}
+.subboard > div:last-child { border-right: none; }
+.subboard > div:hover { background: rgba(255, 255, 255, 0.25); }
+.subboard > div.active { background: rgba(255, 255, 255, 0.45); }
+.subboard > div.active::before {
+  content: ''; position: absolute;
+  top: -1px; left: 0; right: 0; height: 2px;
+  background: var(--blue-deep);
+}
+.subboard .lbl {
+  font-family: var(--serif); font-style: italic; font-weight: 400;
+  font-size: 13px; color: var(--ink);
+  letter-spacing: 0; text-transform: none;
+}
+.subboard .stat-val {
+  font-size: 36px; font-weight: 800; color: var(--ink);
+  letter-spacing: -0.025em; font-variant-numeric: tabular-nums;
+  font-family: var(--mono); line-height: 1;
+}
+.subboard .stat-val.a { color: var(--blue-deep); }
+.subboard .stat-val.r { color: var(--rust); }
+.subboard .stat-val.dim { color: var(--ink-dim); }
+.subboard .delta {
+  font-size: 10px; letter-spacing: 0.22em;
+  color: var(--ink-dim); text-transform: uppercase; font-weight: 600;
+}
+.subboard .delta .up { color: var(--blue-deep); }
+.subboard .delta .down { color: var(--rust); }
+
+/* === FOOTER === */
+.foot {
+  margin-top: 36px; padding-top: 24px;
+  border-top: 1px solid var(--hairline);
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: 9.5px; letter-spacing: 0.26em;
+  text-transform: uppercase; color: var(--ink-dim);
+}
+.foot-l, .foot-r { display: flex; gap: 12px; align-items: center; }
+.foot-c em {
+  font-family: var(--serif); font-style: italic; text-transform: none;
+  letter-spacing: 0; color: var(--blue-deep); font-size: 14px; font-weight: 400;
+}
+.foot-r .a { color: var(--blue-deep); font-weight: 700; }
+
+/* keyboard hint chip */
+.kbd-hint {
+  position: fixed; bottom: 36px; left: 50%; transform: translateX(-50%);
+  background: var(--cream-warm); border: 1px solid var(--hairline-strong);
+  padding: 10px 18px; display: flex; gap: 14px; align-items: center;
+  font-size: 9.5px; letter-spacing: 0.24em; text-transform: uppercase;
+  color: var(--ink-dim); z-index: 998; font-weight: 600;
+  transition: opacity 600ms ease, transform 600ms ease;
+}
+.kbd-hint.hidden { opacity: 0; transform: translateX(-50%) translateY(20px); pointer-events: none; }
+.kbd-hint .key {
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--blue-deep); border: 1px solid var(--blue-darker);
+  color: var(--white-warm); padding: 3px 7px; font-weight: 700;
+  border-radius: 2px; min-width: 22px; font-size: 11px;
+}
+.kbd-hint .sep { color: var(--ink-faint); }
+
+/* responsive */
+@media (max-width: 1100px) {
+  .frame { padding: 28px 28px 40px; }
+  .hero { grid-template-columns: 1fr; gap: 44px; padding: 48px 0 56px; align-items: start; }
+  .expanded-grid { grid-template-columns: 1fr; gap: 48px; }
+  .board-cols, .row { grid-template-columns: 6ch 8ch 1fr 5ch 9ch; gap: 14px; }
+  .board-cols .col-status, .row .row-cell.status { display: none; }
+  .tile { font-size: 13px; }
+  .tile.tile-md { font-size: 16px; }
+  .subboard { grid-template-columns: 1fr 1fr; }
+  .subboard > div:nth-child(2) { border-right: none; }
+  .subboard > div:nth-child(1), .subboard > div:nth-child(2) { border-bottom: 1px solid var(--hairline); }
+  .kbd-hint { display: none; }
+}
+@media (max-width: 640px) {
+  .frame { padding: 18px 16px 32px; }
+  .masthead { font-size: 9px; flex-wrap: wrap; row-gap: 10px; }
+  .masthead-c { display: none; }
+  .hero h1 { font-size: 44px; }
+  .board-cols, .row { grid-template-columns: 6ch 1fr 9ch; gap: 12px; }
+  .board-cols .col-craft, .board-cols .col-gate,
+  .row-cell.craft, .row-cell.gate { display: none; }
+  .expanded { padding: 30px 22px; }
+  .exp-stats { grid-template-columns: repeat(2, 1fr); }
+  .foot-c { display: none; }
+}
+</style>
+</head>
+<body>
+
+<div class="regmark tl"></div>
+<div class="regmark tr"></div>
+<div class="regmark bl"></div>
+<div class="regmark br"></div>
+
+<div class="frame">
+
+  <div class="masthead">
+    <div class="masthead-l">
+      <span>VOL XII</span>
+      <span class="dot">·</span>
+      <span>EDITION 048</span>
+      <span class="dot">·</span>
+      <span>09 / V / MMXXVI</span>
+    </div>
+    <div class="masthead-c">SOLARI ⁄ CHRONOS DEPARTURES</div>
+    <div class="masthead-r">
+      <span class="live"><span class="live-dot"></span>LIVE</span>
+      <span class="dot">·</span>
+      <span id="time">00:00:00 UTC</span>
+    </div>
+  </div>
+
+  <header class="hero">
+    <div class="hero-l">
+      <div class="kicker">Vol. XII / The Chronicle of Motion</div>
+      <h1>
+        A QUIET RECORD<br>
+        OF <span class="thin">things</span><br>
+        <span class="blue-accent">IN MOTION.</span>
+      </h1>
+    </div>
+    <div class="hero-r">
+      <p class="lede">
+        <span class="dropcap">F</span>
+        <em>four hundred and seventeen craft cross the meridian tonight</em> — their numbers flicker briefly on the board between Reykjavík and Buenos Aires, then settle into the late afternoon like coins. The board does not lie. The board only flips.
+      </p>
+      <div class="hero-meta">
+        <span class="a">FILED 16:04 LOCAL</span>
+        <span>OPS · GROUND CONTROL</span>
+        <span>DESK NO. III</span>
+        <span>ED. M.A. RIVERA</span>
+      </div>
+    </div>
+  </header>
+
+  <section class="board">
+    <div class="board-head">
+      <div class="board-head-l">DEPARTURES — SHEET I / VIII · 417 ACTIVE</div>
+      <div class="board-head-r">
+        <span class="a">312 IN-TRANSIT</span>
+        <span class="pipe">|</span>
+        <span>71 BOARDING</span>
+        <span class="pipe">|</span>
+        <span>22 HOLD</span>
+        <span class="pipe">|</span>
+        <span>12 DELAYED</span>
+      </div>
+    </div>
+    <div class="board-cols">
+      <span class="col-dep">DEP</span>
+      <span class="col-craft">CRAFT</span>
+      <span class="col-dest">DESTINATION</span>
+      <span class="col-gate">GATE</span>
+      <span class="col-eta">ETA</span>
+      <span class="col-status">STATUS</span>
+    </div>
+    <div class="board-rows" id="boardRows"></div>
+  </section>
+
+  <section class="expanded">
+    <div class="corner-mark tl"></div>
+    <div class="corner-mark tr"></div>
+    <div class="corner-mark bl"></div>
+    <div class="corner-mark br"></div>
+    <div class="expanded-tab" id="expTabL"><span class="a">►</span> EXPANDED · ROW 03</div>
+    <div class="expanded-tab-r" id="expTabR">CR-7741 / SHEET I.03</div>
+
+    <div class="expanded-grid">
+      <div class="expanded-l">
+        <div class="exp-kicker swap-fade" id="expKicker">In-transit · equator-bound · filed at altitude</div>
+        <h2 class="exp-dest">
+          <span class="dest-from" id="destFrom"></span>
+          <span class="arrow">→</span>
+          <span class="dest-to" id="destTo"></span>
+        </h2>
+        <p class="exp-caption swap-fade" id="expCaption">
+          <em>A five-hour crossing</em> under the bright low sky of the North Atlantic — course bent gently south as the craft outruns the dusk and trails one long shadow across the meridian.
+        </p>
+        <div class="exp-stats">
+          <div><span class="lbl">CRAFT</span><span class="val" data-stat="craft"></span></div>
+          <div><span class="lbl">SPEED</span><span class="val" data-stat="speed"></span></div>
+          <div><span class="lbl">FLIGHT LEVEL</span><span class="val" data-stat="fl"></span></div>
+          <div><span class="lbl">ETA</span><span class="val" data-stat="eta"></span></div>
+          <div><span class="lbl">FUEL</span><span class="val" data-stat="fuel"></span></div>
+          <div><span class="lbl">CREW</span><span class="val" data-stat="crew"></span></div>
+        </div>
+      </div>
+
+      <div class="expanded-r">
+        <div class="waveform-head">
+          <span>SIGNAL · LAST 60 MIN</span>
+          <span class="a nominal" id="expSignal">NOMINAL</span>
+        </div>
+        <div class="waveform" id="waveform">
+          <div class="waveform-cursor" id="wfCursor"></div>
+          <div class="waveform-readout" id="wfReadout"><span class="a">−24 MIN</span><span>0.78</span></div>
+        </div>
+        <div class="waveform-axis">
+          <span>−60 MIN</span>
+          <span>−30</span>
+          <span>NOW</span>
+        </div>
+
+        <div class="loc">
+          <div class="loc-coords">
+            <span class="lbl">LAT</span><span class="coord swap-fade" id="expLat">+58° 12′ 04″ N</span>
+            <span class="lbl">LON</span><span class="coord swap-fade" id="expLon">−022° 47′ 31″ W</span>
+          </div>
+          <div class="loc-tag swap-fade" id="expLocTag">
+            <span class="tag-bracket">[</span>somewhere over the north atlantic<span class="tag-bracket">]</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="subboard" id="subboard">
+    <div data-filter="intransit">
+      <span class="lbl">In transit</span>
+      <span class="stat-val a">312</span>
+      <span class="delta"><span class="up">▲ 14</span> · since 12:00</span>
+    </div>
+    <div data-filter="boarding">
+      <span class="lbl">Boarding</span>
+      <span class="stat-val">71</span>
+      <span class="delta">stable · 28 min avg</span>
+    </div>
+    <div data-filter="hold">
+      <span class="lbl">Held at gate</span>
+      <span class="stat-val dim">22</span>
+      <span class="delta">CMN · TLV · RAK</span>
+    </div>
+    <div data-filter="delayed">
+      <span class="lbl">Delayed</span>
+      <span class="stat-val r">12</span>
+      <span class="delta"><span class="down">▼ wx</span> · north atlas</span>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <div class="foot-l">
+      <span>SOLARI ⁄ CHRONOS</span>
+      <span class="dot">·</span>
+      <span>OPS DESK</span>
+      <span class="dot">·</span>
+      <span>EST. MMXIX</span>
+    </div>
+    <div class="foot-c"><em>"the board does not lie. the board only flips."</em></div>
+    <div class="foot-r">
+      <span class="a">PG. 01</span>
+      <span class="dot">/</span>
+      <span>03</span>
+    </div>
+  </footer>
+</div>
+
+<div class="kbd-hint" id="kbdHint">
+  <span>Navigate</span>
+  <span><span class="key">↑</span> <span class="key">↓</span></span>
+  <span class="sep">·</span>
+  <span>Select</span>
+  <span class="key">↵</span>
+  <span class="sep">·</span>
+  <span>Click any row</span>
+</div>
+
+<script>
+(function () {
+  // === LIVE TIME ===
+  const timeEl = document.getElementById('time');
+  function updateTime() {
+    const d = new Date();
+    const hh = String(d.getUTCHours()).padStart(2, '0');
+    const mm = String(d.getUTCMinutes()).padStart(2, '0');
+    const ss = String(d.getUTCSeconds()).padStart(2, '0');
+    timeEl.textContent = hh + ':' + mm + ':' + ss + ' UTC';
+  }
+  setInterval(updateTime, 1000);
+  updateTime();
+
+  // === DESTINATION POOL ===
+  const DESTINATIONS = [
+    ['REYKJAVÍK','KEF'],['ZÜRICH','ZRH'],['CASABLANCA','CMN'],['COPENHAGEN','CPH'],
+    ['MARRAKECH','RAK'],['BUENOS AIRES','EZE'],['PALERMO','PMO'],['KYOTO','KIX'],
+    ['LISBON','LIS'],['MILAN','MXP'],['ATHENS','ATH'],['HELSINKI','HEL'],
+    ['OSLO','OSL'],['DUBLIN','DUB'],['BARCELONA','BCN'],['PRAGUE','PRG'],
+    ['WARSAW','WAW'],['CAIRO','CAI'],['NAIROBI','NBO'],['CAPE TOWN','CPT'],
+    ['BANGKOK','BKK'],['SINGAPORE','SIN'],['TOKYO','HND'],['SEOUL','ICN'],
+    ['HONG KONG','HKG'],['SYDNEY','SYD'],['MELBOURNE','MEL'],['AUCKLAND','AKL'],
+    ['SANTIAGO','SCL'],['LIMA','LIM'],['BOGOTÁ','BOG'],['MEXICO CITY','MEX'],
+    ['HAVANA','HAV'],['PANAMA','PTY'],['TORONTO','YYZ'],['MONTRÉAL','YUL'],
+    ['VANCOUVER','YVR'],['CHICAGO','ORD'],['DALLAS','DFW'],['MIAMI','MIA'],
+    ['BOSTON','BOS'],['SAN FRANCISCO','SFO'],['SEATTLE','SEA'],['LOS ANGELES','LAX'],
+    ['NEW YORK','JFK'],['STOCKHOLM','ARN'],['BUDAPEST','BUD'],['BUCHAREST','OTP'],
+    ['SOFIA','SOF'],['BELGRADE','BEG'],['ISTANBUL','IST'],['TBILISI','TBS'],
+    ['YEREVAN','EVN'],['TEL AVIV','TLV'],['AMMAN','AMM'],['DUBAI','DXB'],
+    ['DOHA','DOH'],['RIYADH','RUH'],['TEHRAN','IKA'],['MUMBAI','BOM'],
+    ['DELHI','DEL'],['BENGALURU','BLR'],['COLOMBO','CMB'],['JAKARTA','CGK'],
+    ['MANILA','MNL'],['TAIPEI','TPE'],['HANOI','HAN'],['PHNOM PENH','PNH'],
+    ['ULAN BATOR','ULN'],['ALMATY','ALA'],['TASHKENT','TAS'],['BAKU','GYD'],
+    ['BEIRUT','BEY'],['ALGIERS','ALG'],['TUNIS','TUN'],['ACCRA','ACC'],
+    ['ADDIS ABABA','ADD'],['DAR ES SALAAM','DAR'],['LAGOS','LOS'],['KIGALI','KGL'],
+    ['CARACAS','CCS'],['QUITO','UIO'],['LA PAZ','LPB'],['MONTEVIDEO','MVD'],
+    ['EDINBURGH','EDI'],['MANCHESTER','MAN'],['NICE','NCE'],['BORDEAUX','BOD'],
+    ['NAPLES','NAP'],['VENICE','VCE'],['BOLOGNA','BLQ'],['VALENCIA','VLC'],
+    ['SEVILLA','SVQ'],['BILBAO','BIO'],['PORTO','OPO'],['MALTA','MLA'],
+    ['REYKJAVÍK','KEF'],['CRETE','HER'],['CYPRUS','LCA'],['ANCHORAGE','ANC'],
+    ['CALGARY','YYC'],['DENVER','DEN'],['PORTLAND','PDX'],['NASHVILLE','BNA'],
+    ['NEW ORLEANS','MSY'],['SAN JUAN','SJU'],['BERMUDA','BDA'],['NASSAU','NAS'],
+  ];
+  const CARRIERS = ['AZ','BR','CR','DK','EM','FN','GR','HV','JK','LM','NV','PR','QS','RT','SU','TV','UV','WX','YA','ZH'];
+  const STATUSES = [
+    'IN-TRANSIT','IN-TRANSIT','IN-TRANSIT','IN-TRANSIT','IN-TRANSIT','IN-TRANSIT',
+    'BOARDING','BOARDING','BOARDING','FINAL CALL','HOLD','DEPARTED','DEPARTED','DELAYED'
+  ];
+
+  // === DETERMINISTIC RANDOM ===
+  let _seed = 13;
+  function rand() {
+    _seed = (_seed * 9301 + 49297) % 233280;
+    return _seed / 233280;
+  }
+  function pick(arr) { return arr[Math.floor(rand() * arr.length)]; }
+  function pad(n, w) { return String(n).padStart(w, '0'); }
+
+  // === GENERATE ROWS ===
+  function genRows(n) {
+    const out = [];
+    const rich = [
+      {
+        destFrom: 'LONDON',
+        kicker: 'In-transit · north sea passage · sole craft on routing',
+        caption: '<em>A short hop</em> across the iron-grey expanse — the craft holds steady against a cross-wind out of the Norwegian shelf, on schedule, on heading, on the long slow turn of the planet beneath.',
+        coords: { lat: '+64° 08′ 02″ N', lon: '−021° 56′ 17″ W' },
+        locationTag: 'over the denmark strait', signal: 'NOMINAL',
+      },
+      {
+        destFrom: 'PARIS',
+        kicker: 'Boarding · gate A-12 · final manifest at 22:34',
+        caption: '<em>Boarding now</em> for the alpine evening. Snow is forecast for the morning of arrival; the craft will descend through low cloud into a city already turning its lights on.',
+        coords: { lat: '+47° 27′ 50″ N', lon: '+008° 32′ 56″ E' },
+        locationTag: 'gate A-12 · terminal A', signal: 'READY',
+      },
+      {
+        destFrom: 'REYKJAVÍK',
+        kicker: 'In-transit · equator-bound · filed at altitude',
+        caption: '<em>A five-hour crossing</em> under the bright low sky of the North Atlantic — course bent gently south as the craft outruns the dusk and trails one long shadow across the meridian.',
+        coords: { lat: '+58° 12′ 04″ N', lon: '−022° 47′ 31″ W' },
+        locationTag: 'somewhere over the north atlantic', signal: 'NOMINAL',
+      },
+      {
+        destFrom: 'HAMBURG',
+        kicker: 'Final call · gate B-08 · doors close 22:50',
+        caption: '<em>The last boarders</em> file across the bridge under sodium lamps — two hours of black sea between Hamburg and the Øresund, then the slow approach over Amager.',
+        coords: { lat: '+55° 37′ 04″ N', lon: '+012° 39′ 22″ E' },
+        locationTag: 'gate B-08 · doors closing', signal: 'STRONG',
+      },
+      {
+        destFrom: 'MADRID',
+        kicker: 'Hold · awaiting weather window · stand by',
+        caption: '<em>Held at the apron</em> while a dust haze crosses the southern atlas. The Met Office expects a clean window by 00:30; until then, the craft waits in the warm dark.',
+        coords: { lat: '+31° 36′ 24″ N', lon: '−008° 02′ 12″ W' },
+        locationTag: 'apron 04 · marrakech', signal: 'PAUSED',
+      },
+      {
+        destFrom: 'LISBON',
+        kicker: 'In-transit · trans-equatorial · the long crossing',
+        caption: '<em>Twelve hours south</em> across two oceans and a continent — the craft now over the great empty middle of the South Atlantic, the only light for a thousand miles in any direction.',
+        coords: { lat: '−12° 04′ 51″ S', lon: '−025° 18′ 03″ W' },
+        locationTag: 'south atlantic gyre', signal: 'STEADY',
+      },
+      {
+        destFrom: 'MILAN',
+        kicker: 'Departed 22:08 · gate clear · routing south',
+        caption: '<em>Already away</em> — twenty-four minutes past wheels-up, climbing through 24,000 feet over the Tyrrhenian. The board logs it as departed; the desk closes the row tonight.',
+        coords: { lat: '+39° 18′ 52″ N', lon: '+012° 14′ 06″ E' },
+        locationTag: 'tyrrhenian sea · climbing', signal: 'LOGGED',
+      },
+      {
+        destFrom: 'AMSTERDAM',
+        kicker: 'Boarding · gate D-09 · pacific routing',
+        caption: '<em>Eleven hours east</em> across the date line — the craft will land at Kansai in tomorrow\'s late morning, having stolen a day from the calendar without anyone aboard noticing.',
+        coords: { lat: '+34° 26′ 06″ N', lon: '+135° 14′ 38″ E' },
+        locationTag: 'gate D-09 · final boarding', signal: 'READY',
+      },
+    ];
+    const fillerCaps = [
+      '<em>Holding course</em> across the long grey middle of the ocean — the craft draws one slow arc against the curve of the earth.',
+      '<em>Climbing through cloud</em> into the high clean dark. The desk logs altitude every fifteen minutes; nothing else to note.',
+      '<em>Boarding now</em>, the gate quiet under the long fluorescent lamps. The crew has done this before. They do it every night.',
+      '<em>Held at the apron</em> while a small problem clarifies itself — weather, paperwork, a missing signature. It will pass.',
+      '<em>Already away</em> by the time the row was filed — climbing east into the long pale band before sunrise.',
+      '<em>Routing low</em> below the jet stream, fuel-light and on time, the desk listening only for the half-hour position calls.',
+      '<em>One quiet leg</em> of an otherwise full day for this craft — out at dawn, home before the weekend desk closes.',
+      '<em>A loaded craft</em> sliding into the pattern over an unfamiliar coast. The lights below have no names from this height.',
+    ];
+    const fillerTags = [
+      'over the western approaches','holding north of the channel','over the great plains','south of the equator',
+      'gate hold · stand by','approaching the meridian','climbing through cloud','over the open ocean',
+      'final descent · inbound','holding pattern · west','crossing the date line','high atlas overflight',
+    ];
+
+    let h = 22, m = 14;
+    for (let i = 0; i < n; i++) {
+      const d = pick(DESTINATIONS);
+      const carrier = pick(CARRIERS);
+      const num = 100 + Math.floor(rand() * 9000);
+      const craft = (carrier + '-' + num);
+      const dep = pad(h, 2) + ':' + pad(m, 2);
+      m += 2 + Math.floor(rand() * 18);
+      while (m >= 60) { m -= 60; h = (h + 1) % 24; }
+      const gateLetter = 'ABCDE'[Math.floor(rand() * 5)];
+      const gateNum = 1 + Math.floor(rand() * 32);
+      const gate = gateLetter + '-' + pad(gateNum, 2);
+      const etaH = Math.floor(rand() * 14);
+      const etaM = Math.floor(rand() * 60);
+      const eta = pad(etaH, 2) + 'H ' + pad(etaM, 2) + 'M';
+      const status = pick(STATUSES);
+
+      // rich data
+      const richIdx = i < rich.length ? i : (i % rich.length);
+      const r = rich[richIdx];
+      const fc = fillerCaps[i % fillerCaps.length];
+      const ft = fillerTags[i % fillerTags.length];
+      const usedRich = i < rich.length;
+
+      const lat = (rand() > 0.5 ? '+' : '−') + pad(Math.floor(rand() * 75), 2) + '° ' + pad(Math.floor(rand() * 60), 2) + '′ ' + pad(Math.floor(rand() * 60), 2) + '″ ' + (rand() > 0.5 ? 'N' : 'S');
+      const lon = (rand() > 0.5 ? '+' : '−') + pad(Math.floor(rand() * 175), 3) + '° ' + pad(Math.floor(rand() * 60), 2) + '′ ' + pad(Math.floor(rand() * 60), 2) + '″ ' + (rand() > 0.5 ? 'E' : 'W');
+
+      out.push({
+        dep, craft, dest: d[0] + ' · ' + d[1],
+        gate: status === 'HOLD' ? '----' : gate,
+        eta, status,
+        destFrom: usedRich ? r.destFrom : pick(DESTINATIONS)[0],
+        destTo: d[0],
+        kicker: usedRich ? r.kicker : (status.toLowerCase().replace('-', ' ') + ' · routing ' + d[1].toLowerCase() + ' · sheet I'),
+        caption: usedRich ? r.caption : fc,
+        stats: {
+          craft: craft,
+          speed: status === 'IN-TRANSIT' || status === 'DEPARTED' ? (0.7 + rand() * 0.2).toFixed(2) + 'M' : '——',
+          fl: status === 'IN-TRANSIT' || status === 'DEPARTED' ? 'FL' + (300 + Math.floor(rand() * 12) * 10) : 'GROUND',
+          eta: eta,
+          fuel: pad(50 + Math.floor(rand() * 50), 2) + '%',
+          crew: ['FOUR','FIVE','SIX','SEVEN','EIGHT','NINE','TEN'][Math.floor(rand() * 7)],
+        },
+        coords: usedRich ? r.coords : { lat: lat, lon: lon },
+        locationTag: usedRich ? r.locationTag : ft,
+        signal: usedRich ? r.signal : pick(['NOMINAL','STEADY','STRONG','READY','LOGGED','NOMINAL']),
+        wfSeed: 100 + i * 7,
+      });
+    }
+    return out;
+  }
+
+  const rows = genRows(120);
+
+  const CHARS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789·-: /';
+
+  function makeTile(char, sizeCls) {
+    const tile = document.createElement('span');
+    tile.className = 'tile' + (sizeCls ? ' ' + sizeCls : '');
+    tile.dataset.char = char;
+    const inner = document.createElement('span');
+    inner.className = 'tile-inner';
+    inner.textContent = char === ' ' ? ' ' : char;
+    tile.appendChild(inner);
+    return tile;
+  }
+
+  function statusClass(s) {
+    return 'status-' + s.trim().toLowerCase().replace(/[ -]/g, '');
+  }
+
+  function makeRow(data, idx) {
+    const row = document.createElement('div');
+    row.className = 'row';
+    row.dataset.idx = idx;
+    row.dataset.statusKey = statusClass(data.status).replace('status-', '');
+    row.tabIndex = 0;
+    if (idx === 2) row.classList.add('is-expanded');
+
+    const cells = [
+      { text: data.dep, kind: 'dep' },
+      { text: data.craft, kind: 'craft' },
+      { text: data.dest, kind: 'dest' },
+      { text: data.gate, kind: 'gate' },
+      { text: data.eta, kind: 'eta' },
+      { text: data.status, kind: 'status', cls: statusClass(data.status) },
+    ];
+
+    cells.forEach(c => {
+      const cell = document.createElement('div');
+      cell.className = 'row-cell ' + c.kind + (c.cls ? ' ' + c.cls : '');
+      [...c.text.toUpperCase()].forEach(ch => cell.appendChild(makeTile(ch)));
+      row.appendChild(cell);
+    });
+
+    return row;
+  }
+
+  function flipTile(tile, newChar, dur) {
+    if (!tile || tile.classList.contains('flipping')) return;
+    dur = dur || 240;
+    tile.style.setProperty('--flip-dur', dur + 'ms');
+    tile.classList.add('flipping');
+    const inner = tile.querySelector('.tile-inner');
+    setTimeout(() => {
+      inner.textContent = newChar === ' ' ? ' ' : newChar;
+      tile.dataset.char = newChar;
+    }, dur * 0.5);
+    setTimeout(() => { tile.classList.remove('flipping'); }, dur);
+  }
+
+  function scrambleToFinal(tile, finalChar, opts) {
+    opts = opts || {};
+    const inner = tile.querySelector('.tile-inner');
+    const cycles = opts.cycles != null ? opts.cycles : (3 + Math.floor(Math.random() * 4));
+    const stepMs = opts.step || 70;
+    let count = 0;
+
+    function step() {
+      if (count < cycles) {
+        const c = CHARS[Math.floor(Math.random() * CHARS.length)];
+        inner.textContent = c === ' ' ? ' ' : c;
+        inner.style.filter = 'blur(1.4px) brightness(0.92)';
+        count++;
+        setTimeout(step, stepMs);
+      } else {
+        inner.style.filter = '';
+        flipTile(tile, finalChar, 280);
+      }
+    }
+    step();
+  }
+
+  // build separator
+  function makeSep(label, right) {
+    const sep = document.createElement('div');
+    sep.className = 'sheet-sep';
+    sep.innerHTML = '<span>' + label + '</span><span class="sep-r">' + right + '</span>';
+    return sep;
+  }
+
+  function initBoard() {
+    const container = document.getElementById('boardRows');
+    rows.forEach((r, i) => {
+      if (i === 40) container.appendChild(makeSep('— SHEET I · CONTINUED —', '041 / 120 · 417 TOTAL'));
+      if (i === 80) container.appendChild(makeSep('— SHEET I · CONTINUED —', '081 / 120 · 417 TOTAL'));
+      container.appendChild(makeRow(r, i));
+    });
+
+    // only cascade the first 30 rows for performance; rest appear instantly
+    const visibleRows = container.querySelectorAll('.row');
+    visibleRows.forEach((rowEl, rowIdx) => {
+      const tiles = rowEl.querySelectorAll('.tile');
+      if (rowIdx < 30) {
+        tiles.forEach((tile, i) => {
+          const finalChar = tile.dataset.char;
+          const inner = tile.querySelector('.tile-inner');
+          inner.textContent = ' ';
+          const delay = rowIdx * 35 + i * 7 + Math.random() * 120;
+          setTimeout(() => scrambleToFinal(tile, finalChar), delay);
+        });
+      }
+    });
+  }
+
+  // Live flips throttled — only on a random subset
+  function liveFlips() {
+    setInterval(() => {
+      const tiles = document.querySelectorAll('#boardRows .tile');
+      if (!tiles.length) return;
+      const count = 2 + Math.floor(Math.random() * 4);
+      for (let i = 0; i < count; i++) {
+        const tile = tiles[Math.floor(Math.random() * tiles.length)];
+        if (!tile || tile.classList.contains('flipping')) continue;
+        const orig = tile.dataset.char;
+        const fake = CHARS[Math.floor(Math.random() * CHARS.length)];
+        if (fake === orig) continue;
+        flipTile(tile, fake, 220);
+        setTimeout(() => flipTile(tile, orig, 240), 800 + Math.random() * 500);
+      }
+    }, 1200);
+  }
+
+  function tickETAs() {
+    setInterval(() => {
+      const i = Math.floor(Math.random() * rows.length);
+      const r = rows[i];
+      const m = r.eta.match(/(\d+)H (\d+)M/);
+      if (!m) return;
+      let h = +m[1], min = +m[2];
+      min--;
+      if (min < 0) { min = 59; h = Math.max(0, h - 1); }
+      const newEta = pad(h, 2) + 'H ' + pad(min, 2) + 'M';
+      r.eta = newEta;
+      r.stats.eta = newEta;
+      const rowEl = document.querySelector('.row[data-idx="' + i + '"]');
+      if (!rowEl) return;
+      const cell = rowEl.querySelector('.row-cell.eta');
+      const tiles = cell.querySelectorAll('.tile');
+      [...newEta].forEach((ch, j) => {
+        const tile = tiles[j];
+        if (tile && tile.dataset.char !== ch.toUpperCase()) {
+          flipTile(tile, ch.toUpperCase(), 260);
+        }
+      });
+    }, 3000);
+  }
+
+  // === WAVEFORM ===
+  let wfBars = [];
+  function seededRand(seed) {
+    let s = seed;
+    return function () { s = (s * 9301 + 49297) % 233280; return s / 233280; };
+  }
+  function buildWaveform(seed) {
+    const wf = document.getElementById('waveform');
+    seed = seed || 142;
+    [...wf.querySelectorAll('.bar')].forEach(b => b.remove());
+    const rnd = seededRand(seed);
+    const barCount = 88;
+    wfBars = [];
+    for (let i = 0; i < barCount; i++) {
+      const t = i / barCount;
+      const base = 0.42 + 0.30 * Math.sin(t * Math.PI * 3.4 + seed * 0.01) + 0.18 * Math.sin(t * Math.PI * 11 + seed * 0.02);
+      const noise = (rnd() - 0.5) * 0.18;
+      const v = Math.max(0.1, Math.min(1, base + noise));
+      const bar = document.createElement('div');
+      bar.className = 'bar';
+      bar.style.height = (v * 100) + '%';
+      bar.dataset.v = v.toFixed(2);
+      wf.appendChild(bar);
+      wfBars.push(bar);
+    }
+  }
+
+  function animateWaveform() {
+    setInterval(() => {
+      wfBars.forEach((bar) => {
+        if (Math.random() > 0.55) return;
+        const current = parseFloat(bar.style.height);
+        const delta = (Math.random() - 0.5) * 14;
+        const next = Math.max(8, Math.min(100, current + delta));
+        bar.style.height = next + '%';
+        bar.dataset.v = (next / 100).toFixed(2);
+      });
+    }, 720);
+  }
+
+  function initWaveformScrubber() {
+    const wf = document.getElementById('waveform');
+    const cursor = document.getElementById('wfCursor');
+    const readout = document.getElementById('wfReadout');
+    wf.addEventListener('mouseenter', () => wf.classList.add('scrubbing'));
+    wf.addEventListener('mouseleave', () => wf.classList.remove('scrubbing'));
+    wf.addEventListener('mousemove', (e) => {
+      const rect = wf.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const ratio = Math.max(0, Math.min(1, x / rect.width));
+      const mins = Math.round(-60 + ratio * 60);
+      const idx = Math.min(wfBars.length - 1, Math.floor(ratio * wfBars.length));
+      const v = wfBars[idx] ? wfBars[idx].dataset.v : '——';
+      cursor.style.left = x + 'px';
+      readout.style.left = x + 'px';
+      const minLabel = mins === 0 ? 'NOW' : (mins + ' MIN');
+      readout.innerHTML = '<span class="a">' + minLabel + '</span><span>' + v + '</span>';
+    });
+  }
+
+  function setTilesFromText(container, text, sizeCls) {
+    container.innerHTML = '';
+    const words = text.toUpperCase().split(' ');
+    const targets = [];
+    words.forEach((word, wi) => {
+      if (wi > 0) container.appendChild(document.createTextNode(' '));
+      const group = document.createElement('span');
+      group.className = 'tile-group';
+      [...word].forEach(ch => { group.appendChild(makeTile(' ', sizeCls)); targets.push(ch); });
+      container.appendChild(group);
+    });
+    const tiles = container.querySelectorAll('.tile');
+    tiles.forEach((tile, idx) => {
+      const target = targets[idx];
+      setTimeout(() => scrambleToFinal(tile, target, { cycles: 2 + Math.floor(Math.random() * 3), step: 60 }), idx * 30);
+    });
+  }
+
+  let currentExpanded = 2;
+  function setExpanded(idx) {
+    if (idx < 0 || idx >= rows.length) return;
+    if (idx === currentExpanded) return;
+    currentExpanded = idx;
+    const row = rows[idx];
+
+    document.querySelectorAll('.row').forEach(r => r.classList.remove('is-expanded'));
+    const rowEl = document.querySelector('.row[data-idx="' + idx + '"]');
+    if (rowEl) {
+      rowEl.classList.add('is-expanded');
+      rowEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    document.getElementById('expTabL').innerHTML = '<span class="a">►</span> EXPANDED · ROW ' + pad(idx + 1, 3);
+    document.getElementById('expTabR').textContent = row.craft.trim() + ' / SHEET I.' + pad(idx + 1, 3);
+
+    const fadeSwap = (id, html) => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.classList.add('swapping');
+      setTimeout(() => { el.innerHTML = html; el.classList.remove('swapping'); }, 220);
+    };
+    fadeSwap('expKicker', row.kicker);
+    fadeSwap('expCaption', row.caption);
+    fadeSwap('expLocTag', '<span class="tag-bracket">[</span>' + row.locationTag + '<span class="tag-bracket">]</span>');
+    fadeSwap('expLat', row.coords.lat);
+    fadeSwap('expLon', row.coords.lon);
+
+    const sig = document.getElementById('expSignal');
+    sig.style.opacity = '0';
+    setTimeout(() => { sig.textContent = row.signal; sig.style.opacity = '1'; }, 200);
+
+    setTilesFromText(document.getElementById('destFrom'), row.destFrom, 'tile-lg');
+    setTilesFromText(document.getElementById('destTo'), row.destTo, 'tile-lg');
+
+    const stKeys = ['craft','speed','fl','eta','fuel','crew'];
+    stKeys.forEach((k, ki) => {
+      const el = document.querySelector('[data-stat="' + k + '"]');
+      if (!el) return;
+      setTimeout(() => setTilesFromText(el, row.stats[k] || '——', 'tile-md'), ki * 30);
+    });
+
+    buildWaveform(row.wfSeed);
+  }
+
+  function attachInteractions() {
+    document.getElementById('boardRows').addEventListener('click', (e) => {
+      const row = e.target.closest('.row');
+      if (!row) return;
+      setExpanded(+row.dataset.idx);
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowDown' || e.key === 'j') {
+        e.preventDefault();
+        setExpanded(Math.min(rows.length - 1, currentExpanded + 1));
+        hideKbdHint();
+      } else if (e.key === 'ArrowUp' || e.key === 'k') {
+        e.preventDefault();
+        setExpanded(Math.max(0, currentExpanded - 1));
+        hideKbdHint();
+      } else if (e.key === 'Enter') {
+        const focused = document.activeElement;
+        if (focused && focused.classList && focused.classList.contains('row')) {
+          setExpanded(+focused.dataset.idx);
+        }
+      }
+    });
+
+    const subboard = document.getElementById('subboard');
+    let activeFilter = null;
+    subboard.addEventListener('click', (e) => {
+      const cell = e.target.closest('[data-filter]');
+      if (!cell) return;
+      const filter = cell.dataset.filter;
+      if (activeFilter === filter) {
+        activeFilter = null;
+        cell.classList.remove('active');
+        document.querySelectorAll('.row').forEach(r => r.classList.remove('dim'));
+      } else {
+        activeFilter = filter;
+        subboard.querySelectorAll('[data-filter]').forEach(c => c.classList.remove('active'));
+        cell.classList.add('active');
+        document.querySelectorAll('.row').forEach(r => {
+          if (r.dataset.statusKey === filter) r.classList.remove('dim');
+          else r.classList.add('dim');
+        });
+      }
+    });
+  }
+
+  let kbdHintHidden = false;
+  function hideKbdHint() {
+    if (kbdHintHidden) return;
+    kbdHintHidden = true;
+    document.getElementById('kbdHint').classList.add('hidden');
+  }
+  setTimeout(hideKbdHint, 8000);
+
+  function paintInitialExpanded() {
+    const row = rows[currentExpanded];
+    setTilesFromText(document.getElementById('destFrom'), row.destFrom, 'tile-lg');
+    setTilesFromText(document.getElementById('destTo'), row.destTo, 'tile-lg');
+    const stKeys = ['craft','speed','fl','eta','fuel','crew'];
+    stKeys.forEach((k, ki) => {
+      const el = document.querySelector('[data-stat="' + k + '"]');
+      if (!el) return;
+      setTimeout(() => setTilesFromText(el, row.stats[k] || '——', 'tile-md'), 500 + ki * 40);
+    });
+    buildWaveform(row.wfSeed);
+  }
+
+  window.addEventListener('DOMContentLoaded', () => {
+    initBoard();
+    paintInitialExpanded();
+    animateWaveform();
+    initWaveformScrubber();
+    attachInteractions();
+    setTimeout(liveFlips, 2400);
+    setTimeout(tickETAs, 5500);
+  });
+
+})();
+</script>
+</body>
+</html>
